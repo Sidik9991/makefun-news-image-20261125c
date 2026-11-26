@@ -112,8 +112,8 @@ def sc_shenzhou(w, h):
     # Station, upper right: core module + two panel wings
     sx, sy = w * 0.60, h * 0.20
     d.rectangle([sx, sy, sx + w * 0.26, sy + h * 0.09], fill=(205, 210, 218), outline=(120, 128, 140))
-    d.rectangle([sx - w * 0.13, sy - h * 0.02, sx - w * 0.02, sy + h * 0.13], fill=(52, 84, 150))
-    d.rectangle([sx + w * 0.28, sy - h * 0.02, sx + w * 0.39, sy + h * 0.13], fill=(52, 84, 150))
+    d.rectangle([sx - w * 0.13, sy - h * 0.02, sx - w * 0.02, sy + h * 0.13], fill=(38, 70, 165))
+    d.rectangle([sx + w * 0.28, sy - h * 0.02, sx + w * 0.39, sy + h * 0.13], fill=(38, 70, 165))
     d.ellipse([sx + w * 0.10, sy + h * 0.015, sx + w * 0.16, sy + h * 0.075], fill=(240, 200, 90))
     # Capsule approaching from lower left, dotted path to the station
     cx, cy = w * 0.30, h * 0.52
@@ -122,8 +122,8 @@ def sc_shenzhou(w, h):
         px = cx + (sx - cx) * tt
         py = cy + (sy + 6 - cy) * tt - 26 * tt * (1 - tt) * 2
         d.ellipse([px - 1.6, py - 1.6, px + 1.6, py + 1.6], fill=(170, 200, 240))
-    d.polygon([(cx - 13, cy + 12), (cx + 13, cy + 12), (cx + 7, cy - 14), (cx - 7, cy - 14)], fill=(225, 228, 233), outline=(130, 138, 150))
-    d.ellipse([cx - 4.5, cy - 6, cx + 4.5, cy + 3], fill=(90, 140, 200))
+    d.polygon([(cx - 18, cy + 16), (cx + 18, cy + 16), (cx + 9, cy - 19), (cx - 9, cy - 19)], fill=(225, 228, 233), outline=(130, 138, 150))
+    d.ellipse([cx - 6, cy - 8, cx + 6, cy + 4], fill=(90, 140, 200))
     # Pakistan flag chip: green field, white band, crescent
     fx, fy, fw, fh = w * 0.06, h * 0.10, 44, 30
     d.rectangle([fx, fy, fx + fw, fy + fh], fill=(1, 102, 51), outline=(240, 240, 240))
@@ -156,10 +156,11 @@ def sc_tariffs(w, h):
     d.line([(gx, h * 0.68), (gx, h * 0.16)], fill=(40, 44, 54), width=5)
     d.line([(gx, h * 0.16), (gx + w * 0.15, h * 0.16)], fill=(40, 44, 54), width=5)
     d.line([(gx + w * 0.10, h * 0.16), (gx + w * 0.10, h * 0.30)], fill=(40, 44, 54), width=2)
-    # Tariff stamp
-    d.rectangle([w * 0.60, h * 0.06, w * 0.97, h * 0.30], outline=RED, width=4)
-    f = F(SANS_B, int(h * 0.13))
-    d.text((w * 0.635, h * 0.085), "+TARIFF", font=f, fill=RED)
+    # Tariff stamp, bottom-left over the water, clear of chip and hull
+    d.rectangle([w * 0.03, h * 0.76, w * 0.45, h * 0.97], outline=RED, width=4)
+    f = F(SANS_B, int(h * 0.115))
+    label = "+TARIFF"
+    d.text((w * 0.24 - tw(d, label, f) / 2, h * 0.815), label, font=f, fill=RED)
     return img
 
 
@@ -174,7 +175,7 @@ def _chart_scene(w, h, points, color, bg_top, bg_bot, label=None):
     d.polygon([(ex, ey), (ex - 12, ey - 7), (ex - 10, ey + 8)], fill=color)
     if label:
         f = F(SANS_B, int(h * 0.20))
-        d.text((w * 0.05, h * 0.06), label, font=f, fill=color)
+        d.text((w * 0.05, h * 0.74), label, font=f, fill=color)
     return img
 
 
@@ -565,7 +566,9 @@ def main():
     BY = 784
     draw_map(d, M, BY, 380, 166)
     fm = F(SANS_B, 10)
-    d.text((M + 6, BY + 150), "WHERE IT HAPPENED - pins match the pictured stories", font=fm, fill=NAVY)
+    cap = "WHERE IT HAPPENED - pins match the pictured stories"
+    d.rectangle([M + 3, BY + 148, M + 9 + tw(d, cap, fm), BY + 164], fill=(228, 233, 226))
+    d.text((M + 6, BY + 150), cap, font=fm, fill=NAVY)
     DX = 416
     d.text((DX, BY), "THE REST OF THE DAY - 20 MORE DATED STORIES", font=F(SANS_B, 13), fill=NAVY)
     d.text((DX, BY + 18), "N AMERICA 9 · EUROPE 8 · M EAST 4 · E ASIA 4 · S ASIA 4 · AFRICA 3 · OCEANIA 2 · S AMERICA 1", font=F(SANS_B, 10), fill=MUTE)
